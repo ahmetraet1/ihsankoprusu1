@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kontrol Paneli | İhsan Köprüsü</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/favicon.png" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="admin.html">
+        <img src="assets/logo.png" alt="İhsan Köprüsü" />
+        <span>Kontrol Paneli</span>
+      </a>
+      <nav class="admin-nav" aria-label="Panel menüsü">
+        <button class="is-active" type="button" data-view="overview">Genel Bakış</button>
+        <button type="button" data-view="projects">Projeler</button>
+        <button type="button" data-view="campaigns">Kampanyalar</button>
+        <button type="button" data-view="videos">Videolar</button>
+        <button type="button" data-view="slides">Ana Sayfa Slaytları</button>
+        <button type="button" data-view="faq">Sıkça Sorulanlar</button>
+        <button type="button" data-view="stats">İstatistikler</button>
+        <button type="button" data-view="donations">Bağışlar</button>
+        <button type="button" data-view="messages">Mesajlar</button>
+        <button type="button" data-view="clicks">Tıklama Çıktıları</button>
+        <button type="button" data-view="settings">Ayarlar & İletişim</button>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="index.html">Siteye dön</a>
+        <button class="text-button" type="button" data-logout>Çıkış yap</button>
+        <span>Yerel yönetim prototipi</span>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <p>İhsan Köprüsü Derneği</p>
+          <h1 id="viewTitle">Genel Bakış</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-button" type="button" data-export>JSON Dışa Aktar</button>
+          <button class="primary-button" type="button" data-view-jump="projects">Yeni İçerik</button>
+        </div>
+      </header>
+
+      <section class="admin-view is-active" data-panel="overview">
+        <div class="metric-grid">
+          <article class="metric-card">
+            <span>Toplam Bağış</span>
+            <strong id="metricDonations">0 ₺</strong>
+            <p>Onaylı ve bekleyen kayıtların toplamı</p>
+          </article>
+          <article class="metric-card">
+            <span>Aktif Proje</span>
+            <strong id="metricProjects">0</strong>
+            <p>Panelde yayın durumunda olan projeler</p>
+          </article>
+          <article class="metric-card">
+            <span>Kampanya</span>
+            <strong id="metricCampaigns">0</strong>
+            <p>Planlanan ve aktif kampanyalar</p>
+          </article>
+          <article class="metric-card">
+            <span>Yeni Mesaj</span>
+            <strong id="metricMessages">0</strong>
+            <p>İletişim formundan gelen kayıtlar</p>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel-card">
+            <div class="panel-head">
+              <h2>Kampanya Performansı</h2>
+              <button class="text-button" type="button" data-view-jump="campaigns">Tümünü gör</button>
+            </div>
+            <div class="progress-list" id="campaignProgress"></div>
+          </section>
+
+          <section class="panel-card">
+            <div class="panel-head">
+              <h2>Son Bağışlar</h2>
+              <button class="text-button" type="button" data-view-jump="donations">Tümünü gör</button>
+            </div>
+            <div class="compact-list" id="recentDonations"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="admin-view" data-panel="projects">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Projeler</h2>
+              <p>Web sitesindeki proje kartlarını ve durumlarını yönetin.</p>
+            </div>
+            <button class="primary-button" type="button" data-add="project">Yeni Proje</button>
+          </div>
+          <div class="table-tools">
+            <input id="projectSearch" type="search" placeholder="Projelerde ara" />
+            <select id="projectStatusFilter">
+              <option value="all">Tüm durumlar</option>
+              <option value="Yayında">Yayında</option>
+              <option value="Taslak">Taslak</option>
+              <option value="Arşiv">Arşiv</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Proje</th>
+                  <th>Kategori</th>
+                  <th>Durum</th>
+                  <th>Hedef</th>
+                  <th>Toplanan</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="projectsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-view" data-panel="campaigns">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Kampanyalar</h2>
+              <p>Aktif kampanyaları, hedefleri ve bağış ilerlemesini takip edin.</p>
+            </div>
+            <button class="primary-button" type="button" data-add="campaign">Yeni Kampanya</button>
+          </div>
+          <div class="campaign-admin-grid" id="campaignCards"></div>
+        </div>
+      </section>
+
+      <section class="admin-view" data-panel="videos">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Videolar</h2>
+              <p>Ana sayfadaki video bölümünü yönetin. YouTube linki veya MP4 dosya bağlantısı ekleyin.</p>
+            </div>
+            <button class="primary-button" type="button" data-add="video">Yeni Video</button>
+          </div>
+          <div class="campaign-admin-grid" id="videoCards"></div>
+        </div>
+      </section>
+
+      <section class="admin-view" data-panel="slides">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Ana Sayfa Slaytları</h2>
+              <p>Anasayfadaki büyük karüsel slaytlarını (görsel + başlık) çoklu dilde düzenleyin.</p>
+            </div>
+            <button class="primary-button" type="button" data-add="hero">Yeni Slayt</button>
+          </div>
+          <div class="campaign-admin-grid" id="slideCards"></div>
+        </div>
+      </section>
+
+      <section class="admin-view" data-panel="faq">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Sıkça Sorulan Sorular</h2>
+              <p>Soru-cevap listesini Türkçe, Arapça ve İngilizce olarak yönetin.</p>
+            </div>
+            <button class="primary-button" type="button" data-add="faq">Yeni Soru</button>
+          </div>
+          <div class="faq-admin-list" id="faqList"></div>
+        </div>
+      </section>
+
+      <section class="admin-view" data-panel="stats">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>İstatistikler</h2>
+              <p>Anasayfadaki sayısal göstergeleri (değer, önek/sonek, etiket) düzenleyin.</p>
+            </div>
+            <button class="primary-button" type="button" data-add="stat">Yeni İstatistik</button>
+          </div>
+          <div class="stats-admin-grid" id="statsCards"></div>
+        </div>
+      </section>
+
+      <section class="admin-view" data-panel="donations">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Bağış Kayıtları</h2>
+              <p>Manuel bağış kayıtları ve durum takibi.</p>
+            </div>
+            <button class="primary-button" type="button" data-add="donation">Bağış Ekle</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Bağışçı</th>
+                  <th>Proje</th>
+                  <th>Tutar</th>
+                  <th>Yöntem</th>
+                  <th>Durum</th>
+                  <th>Tarih</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="donationsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-view" data-panel="messages">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Mesajlar</h2>
+              <p>İletişim formundan gelen mesajları takip edin.</p>
+            </div>
+            <button class="ghost-button" type="button" data-clear-read>Okunmuşları temizle</button>
+          </div>
+          <div class="message-list" id="messageList"></div>
+        </div>
+      </section>
+
+      <section class="admin-view" data-panel="clicks">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Tıklama Çıktıları</h2>
+              <p>Sitede tıklanan bağlantı, buton, dil seçici, bağış ve form öğeleri burada kayıt altına alınır.</p>
+            </div>
+            <div class="topbar-actions">
+              <button class="ghost-button" type="button" data-export-clicks>CSV Dışa Aktar</button>
+              <button class="danger-button" type="button" data-clear-clicks>Logları Temizle</button>
+            </div>
+          </div>
+          <div class="table-tools">
+            <input id="clickSearch" type="search" placeholder="Tıklamalarda ara" />
+            <select id="clickPageFilter">
+              <option value="all">Tüm sayfalar</option>
+            </select>
+            <select id="clickLangFilter">
+              <option value="all">Tüm diller</option>
+              <option value="ar">Arapça</option>
+              <option value="tr">Türkçe</option>
+              <option value="en">İngilizce</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Zaman</th>
+                  <th>Sayfa</th>
+                  <th>Dil</th>
+                  <th>Tıklanan</th>
+                  <th>Tür</th>
+                  <th>Hedef/Aksiyon</th>
+                  <th>Ekran</th>
+                </tr>
+              </thead>
+              <tbody id="clicksTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-view" data-panel="settings">
+        <div class="settings-grid">
+          <section class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>İletişim & Dernek Bilgileri</h2>
+                <p>Bu bilgiler sitenin alt bilgisinde, iletişim ve bağış bölümlerinde kullanılır.</p>
+              </div>
+            </div>
+            <form class="settings-form" id="settingsForm">
+              <div class="settings-section">
+                <h3>Genel</h3>
+                <div class="field-pair">
+                  <label>Dernek Adı<input name="orgName" type="text" /></label>
+                  <label>Web Sitesi<input name="website" type="text" /></label>
+                </div>
+                <div class="field-pair">
+                  <label>Telefon<input name="phone" type="text" /></label>
+                  <label>2. Telefon<input name="phone2" type="text" /></label>
+                </div>
+                <div class="field-pair">
+                  <label>WhatsApp<input name="whatsapp" type="text" /></label>
+                  <label>E-posta<input name="email" type="email" /></label>
+                </div>
+                <label>Adres<input name="address" type="text" /></label>
+              </div>
+
+              <div class="settings-section">
+                <h3>Sosyal Medya Bağlantıları</h3>
+                <label>Facebook<input name="facebook" type="text" /></label>
+                <label>Instagram (Türkçe)<input name="instagramTr" type="text" /></label>
+                <label>Instagram (Uluslararası)<input name="instagramEn" type="text" /></label>
+                <label>YouTube<input name="youtube" type="text" /></label>
+                <label>TikTok<input name="tiktok" type="text" /></label>
+              </div>
+
+              <div class="settings-section">
+                <div class="panel-head">
+                  <h3>Banka Hesapları</h3>
+                  <button class="ghost-button" type="button" data-bank-add>Hesap ekle</button>
+                </div>
+                <div class="bank-rows" id="bankRows"></div>
+              </div>
+
+              <div class="settings-section">
+                <h3>Panel Güvenliği</h3>
+                <label>Yeni Panel Şifresi <small>(boş bırakırsanız değişmez)</small>
+                  <input name="adminPassword" type="password" autocomplete="new-password" placeholder="••••••••" />
+                </label>
+              </div>
+
+              <button class="primary-button" type="submit">Ayarları Kaydet</button>
+            </form>
+          </section>
+
+          <section class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Veri İşlemleri</h2>
+                <p>Yerel panel verisini yedekleyin veya geri yükleyin.</p>
+              </div>
+            </div>
+            <div class="data-actions">
+              <button class="ghost-button" type="button" data-export>JSON Dışa Aktar</button>
+              <label class="file-button">
+                JSON İçe Aktar
+                <input type="file" accept="application/json" data-import />
+              </label>
+              <button class="danger-button" type="button" data-reset>Örnek Veriye Dön</button>
+            </div>
+            <p class="muted-note">
+              Bu panel şimdilik yerel tarayıcı verisiyle çalışır. Canlı kullanım için bir backend ve yetkilendirme
+              katmanı eklenmelidir.
+            </p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="admin-dialog" id="recordDialog">
+      <form method="dialog" class="dialog-card" id="recordForm">
+        <button class="dialog-close" type="submit" aria-label="Kapat">×</button>
+        <h2 id="dialogTitle">Kayıt</h2>
+        <div class="dialog-fields" id="dialogFields"></div>
+        <div class="dialog-actions">
+          <button class="ghost-button" type="submit">Vazgeç</button>
+          <button class="primary-button" type="button" id="saveRecord">Kaydet</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="login-overlay" id="loginOverlay">
+      <form class="login-card" id="loginForm">
+        <img src="assets/favicon.png" alt="İhsan Köprüsü" />
+        <h2>Kontrol Paneli</h2>
+        <p>Devam etmek için panel şifresini girin.</p>
+        <label>Şifre
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required />
+        </label>
+        <label class="login-remember"><input id="loginRemember" type="checkbox" /> Bu cihazda hatırla</label>
+        <p class="login-error" id="loginError" hidden>Şifre hatalı. Lütfen tekrar deneyin.</p>
+        <button class="primary-button" type="submit">Giriş yap</button>
+        <a class="login-back" href="index.html">← Siteye dön</a>
+      </form>
+    </div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

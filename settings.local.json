@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($py = \\(Get-Command python -ErrorAction SilentlyContinue\\).Source; $node = \\(Get-Command node -ErrorAction SilentlyContinue\\).Source; \"python: $py\"; \"node: $node\")",
+      "PowerShell(python --version)"
+    ]
+  }
+}
